@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0b;
+  color: #fafafa;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #ff5a3c;
+  color: #0a0a0b;
+}
+
+/* Lenis smooth scroll (classes land on the #smooth-wrapper element) */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Word reveal helper: each word wrapper clips its inner span.
+   inline-block (not block) so words still flow/wrap like normal text. */
+.reveal-line {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.reveal-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hairline {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(250, 250, 250, 0.18),
+    transparent
+  );
+}
